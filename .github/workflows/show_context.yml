@@ -1,0 +1,13 @@
+name: "Show GitHub Actions runner context"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  show-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show GitHub context
+        run: echo "${{ toJSON(github) }}"
+      - name: Show environment context
+        run: printenv
