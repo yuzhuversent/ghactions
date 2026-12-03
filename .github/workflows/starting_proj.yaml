@@ -47,5 +47,4 @@ jobs:
       - name: Deploy
         run: |
           ls -la dist
-          echo "Deploying build artifacts"
-        working-directory: './02 Starting Project'
+          echo "Deploying build artefacts"
