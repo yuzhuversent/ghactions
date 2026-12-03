@@ -44,7 +44,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: react-dist
-          path: "$GITHUB_WORKSPACE/dist"
+          path: "dist"
       - name: Deploy
         run: |
           ls -la dist
