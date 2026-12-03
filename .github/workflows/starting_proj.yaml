@@ -13,6 +13,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Show event info
+        run: echo "${{ toJSON(github.event) }}"
       - uses: actions/checkout@v2
       - name: Set up Node.js
         uses: actions/setup-node@v2
@@ -23,4 +25,27 @@ jobs:
         working-directory: './02 Starting Project'
       - name: Run tests
         run: npm test
+        working-directory: './02 Starting Project'
+      - name: Build dist
+        run: npm run build
+        working-directory: './02 Starting Project'
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: react-dist
+          path: './02 Starting Project/dist'
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: react-dist
+      - name: Deploy
+        run: |
+          ls -la ./02\ Starting\ Project/dist
+          echo "Deploying build artifacts"
         working-directory: './02 Starting Project'
